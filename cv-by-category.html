@@ -23,7 +23,7 @@
         </div>
 
         <div id="categoryView" class="category-view" style="display: block;">
-        <div class="section">
+        <div class="section" id="section-about">
             <div class="section-title" onclick="toggleSection(this)">About</div>
             <div class="section-content">
                 <p class="bio-text">Cammisa Buerhaus is a theatre artist, writer, and visual artist. For the past 10 years Buerhaus has worked between artistic disciplines, developing a hybrid practice across harsh noise, performance, and visual art. Buerhaus writes and directs confessional-performative psychodramas written in her signature hallucinatory prose. <br>
@@ -34,7 +34,7 @@
             </div>
         </div>
 
-        <div class="section">
+        <div class="section" id="section-exhibition">
             <div class="section-title" onclick="toggleSection(this)">Exhibition</div>
             <div class="section-content">
                 <div class="entry" style="margin-bottom: 2px;">
@@ -102,7 +102,7 @@
         </div>
 
 
-        <div class="section selected-performances-section">
+        <div class="section selected-performances-section" id="section-performances">
             <div class="section-title" onclick="toggleSection(this)">Selected Performances &amp; Screenings</div>
             <div class="section-content">
                 <div class="entry" style="margin-bottom: 2px;">
@@ -185,7 +185,7 @@
                 </div>
             </div>
         </div>
-        <div class="section">
+        <div class="section" id="section-works">
             <div class="section-title" onclick="toggleSection(this)">Works</div>
             <div class="section-content">
             <div class="entry" style="margin-bottom: 2px;">
@@ -251,7 +251,7 @@
             </div>
         </div>
 
-        <div class="section">
+        <div class="section" id="section-credits">
             <div class="section-title" onclick="toggleSection(this)">Selected Credits</div>
 
             <div class="section-content">
@@ -375,7 +375,7 @@
             </div>
         </div>
 
-        <div class="section">
+        <div class="section" id="section-publications">
             <div class="section-title" onclick="toggleSection(this)">Publications and Writing</div>
             <div class="section-content">
                          <div class="entry" style="margin-bottom: 2px;">
@@ -398,7 +398,7 @@
         </div>
 
 
-        <div class="section">
+        <div class="section" id="section-curation">
             <div class="section-title" onclick="toggleSection(this)">Curation</div>
             <div class="section-content">
             <div class="entry" style="margin-bottom: 2px;">
@@ -444,7 +444,7 @@
         </div>
 
 
-        <div class="section">
+        <div class="section" id="section-residencies">
             <div class="section-title" onclick="toggleSection(this)">Residencies</div>
             <div class="section-content">
                 <div class="entry" style="margin-bottom: 2px;">
@@ -475,7 +475,7 @@
             </div>
         </div>
 
-        <div class="section">
+        <div class="section" id="section-education">
             <div class="section-title" onclick="toggleSection(this)">Education</div>
             <div class="section-content">
                 <div class="entry" style="margin-bottom: 2px;">
@@ -487,7 +487,7 @@
             </div>
         </div>
 
-        <div class="section">
+        <div class="section" id="section-press">
             <div class="section-title" onclick="toggleSection(this)">Press</div>
             <div class="section-content">
                          <div class="entry" style="margin-bottom: 2px;">
@@ -817,6 +817,37 @@
                     title.classList.add('collapsed');
                 }
             });
+
+            // Handle hash navigation to open and scroll to sections
+            function handleHashNavigation() {
+                const hash = window.location.hash.slice(1);
+                if (hash) {
+                    const section = document.getElementById(hash);
+                    if (section) {
+                        // Find the section-title and section-content within this section
+                        const title = section.querySelector('.section-title');
+                        const content = section.querySelector('.section-content');
+                        
+                        if (title && content && content.classList.contains('collapsed')) {
+                            // Open the section
+                            title.classList.remove('collapsed');
+                            content.classList.remove('collapsed');
+                            content.style.maxHeight = content.scrollHeight + 'px';
+                        }
+                        
+                        // Scroll to the section after a brief delay to allow for layout
+                        setTimeout(() => {
+                            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 100);
+                    }
+                }
+            }
+
+            // Handle hash on page load
+            handleHashNavigation();
+
+            // Handle hash changes
+            window.addEventListener('hashchange', handleHashNavigation);
         });
     </script>
 </body>
