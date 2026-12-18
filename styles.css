@@ -394,6 +394,14 @@ pre code {
 .tvnet-top img {
     object-position: top center;
 }
+.winter-shell-preview {
+    aspect-ratio: auto;
+}
+.winter-shell-preview img {
+    flex: none;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
 .recent-thumb-label {
     font-size: 0.7rem;
     text-transform: uppercase;
